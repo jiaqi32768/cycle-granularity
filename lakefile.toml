@@ -1,0 +1,17 @@
+name = "CycleGranularity"
+version = "0.1.0"
+defaultTargets = ["CycleGranularity", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "CycleGranularity"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

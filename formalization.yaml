@@ -1,0 +1,54 @@
+# Release metadata for https://github.com/jiaqi32768/cycle-granularity, authorized by Jiaqi Lyu.
+version: "v0.4"
+project:
+  name: "Granularity of cycle graph Lie algebras"
+  description: "For every simple cycle on at least three vertices, fix a vertex weight in the Chevalley–Eilenberg complex of its associated two-step graph Lie algebra over the complex numbers. The theorem asserts that homology in this weight can be nonzero in at most one degree. The degree may vary with the weight, and a weight may have zero homology. This is Conjecture 6.3 of Hanlon, Moon and Park."
+  authors: ["Jiaqi Lyu"]
+  responsible_maintainers: ["Jiaqi Lyu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.RA"]
+  msc2020: ["17B56", "05C38"]
+sources:
+  - title: "Granularity of cycle graph Lie algebras"
+    type: "other"
+    relationship: "formalizes"
+    note: "Informal proof manuscript of 25 December 2026 from the same research project; the complex-coefficient concentration consequence alone is formalized. This repository README contains the mathematical proof summary and the complete Lean development."
+  - title: "On the Homology of two-step nilpotent Lie algebras indexed by trees"
+    authors: ["Philip Hanlon", "Alex Moon", "GaYee Park"]
+    type: "paper"
+    id: "arXiv:2612.37901v1"
+    location: "https://arxiv.org/html/2612.37901v1"
+    relationship: "other"
+    note: "Source of the problem, bracket, weight grading and definition of granularity: sections 1–3 and Conjecture 6.3 in section 6. The authors pose, not prove, the general cycle statement."
+    author_endorsement: "not-contacted"
+  - title: "Combinatorial Algebraic Topology"
+    authors: ["Dmitry Kozlov"]
+    type: "book"
+    relationship: "background"
+    note: "Classical path and cycle independence complexes. Classical path and cycle independence complexes; the uniform recurrence is proved in the development."
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  scope: "Concentration over ℂ for every n ≥ 3 and every vertex weight. Not a verification of integral torsion-freeness, formulas for ranks/degrees, or a classification of all granular graphs."
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Astra 6.2 High"]
+      framework: "OpenAI Dot native subagents"
+      tool_setup: "AI-assisted mathematical proof development, Lean 4.37.1, mathlib commit 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Multiple agent workers compiled and checked individual proof modules."
+  notes: "Jiaqi Lyu directed this research and approved the human author and responsible-maintainer name, GitHub account and Apache-2.0 release. AI materially contributed to mathematics, manuscript drafting, formalization and internal checking."
+review:
+  status: "agent-reviewed"
+  notes: "Independent internal statement review passed. The complete solution compiled from source, with only three standard axioms. Exact independently rebuilt exports passed local Comparator statement and axiom checks, Lean default, NanoDa and con-ron. Bubblewrap could not start in the cloud; this was an export-based local comparison, not hosted registry verification. No endorsement, human author review, journal peer review, or registry certification is claimed."
+fidelity:
+  divergences: "All nonnegative exponent vectors may be quantified: nonrealizable weights have zero chain groups. The fixed-weight chain basis is coordinatized by admissible edge sets S and uniquely determined vertex presence. CE degree is W−|S|; the signed boundary explicitly includes the wrap edge bracket in ordinary increasing-vertex orientation. The zero coefficients outside admissible basis selections represent finite chain groups; all integer degrees include vacuous groups outside the nonnegative range."
+alignment:
+  namespace: "CycleGranular"
+  statements:
+    - source: "Hanlon–Moon–Park, Conjecture 6.3"
+      lean: "CycleGranular.cycle_granular"
+      module: "Solution"
+      status: "proved"
+      note: "The audited Challenge defines the signed CE boundary on the complete fixed-weight exterior basis, using selected edge sets as coordinates. The wrap orientation sign is based on the selected vertices strictly between endpoints. Complete proof and local Comparator replay passed; see VERIFICATION.md. Ordinary hosted preflight is distinct from the completed local audit."
